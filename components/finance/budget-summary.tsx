@@ -9,6 +9,10 @@ interface BudgetSummaryProps {
 }
 
 export function BudgetSummary({ data }: BudgetSummaryProps) {
+  if (!data) {
+    return <Card className="w-full p-4">Loading budget...</Card>
+  }
+  
   return (
     <Card className="w-full">
       <CardHeader>

@@ -15,6 +15,10 @@ const eventTypeConfig = {
 }
 
 export function WeeklyPlanner({ data }: WeeklyPlannerProps) {
+  if (!data || !data.days) {
+    return <Card className="w-full p-4">Loading weekly plan...</Card>
+  }
+  
   return (
     <Card className="w-full">
       <CardHeader>

@@ -10,25 +10,25 @@ interface QuickActionsProps {
 export function QuickActions({ onAction }: QuickActionsProps) {
   const actions = [
     {
-      id: "dashboard",
+      id: "get my dashboard overview",
       label: "Dashboard",
       icon: BarChart3,
       color: "bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white",
     },
     {
-      id: "add expense",
+      id: "add an expense of $50 for lunch",
       label: "Add Expense",
       icon: DollarSign,
       color: "bg-green-500 hover:bg-green-600 text-white",
     },
     {
-      id: "add reminder",
+      id: "add a reminder to call mom at 5pm",
       label: "Add Reminder",
       icon: Bell,
       color: "bg-blue-500 hover:bg-blue-600 text-white",
     },
     {
-      id: "add task",
+      id: "add a task to finish project with high priority",
       label: "Add Task",
       icon: CheckSquare,
       color: "bg-purple-500 hover:bg-purple-600 text-white",

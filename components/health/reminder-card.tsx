@@ -9,6 +9,10 @@ interface ReminderCardProps {
 }
 
 export function ReminderCard({ data }: ReminderCardProps) {
+  if (!data) {
+    return <Card className="w-full p-4">Loading reminder...</Card>
+  }
+  
   return (
     <Card className="w-full">
       <CardHeader>

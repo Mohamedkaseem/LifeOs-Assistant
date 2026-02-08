@@ -121,22 +121,22 @@ function ChatInterface() {
                     : "bg-white text-gray-900 shadow-sm"
                 }`}
               >
-                {Array.isArray(message.content) ? (
-                  message.content.map((part, i) =>
-                    part.type === "text" ? (
-                      <p key={i} className="whitespace-pre-wrap">
-                        {part.text}
-                      </p>
-                    ) : null
-                  )
-                ) : (
-                  <p className="whitespace-pre-wrap">{String(message.content)}</p>
-                )}
-                
-                {message.renderedComponent && (
-                  <div className="mt-3">
+                {message.renderedComponent ? (
+                  <div>
                     {message.renderedComponent}
                   </div>
+                ) : (
+                  Array.isArray(message.content) ? (
+                    message.content.map((part, i) =>
+                      part.type === "text" ? (
+                        <p key={i} className="whitespace-pre-wrap">
+                          {part.text}
+                        </p>
+                      ) : null
+                    )
+                  ) : (
+                    <p className="whitespace-pre-wrap">{String(message.content)}</p>
+                  )
                 )}
               </div>
             </div>

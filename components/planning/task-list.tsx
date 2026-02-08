@@ -17,6 +17,10 @@ const priorityConfig = {
 }
 
 export function TaskList({ data, onDelete }: TaskListProps) {
+  if (!data || !data.tasks) {
+    return <Card className="w-full p-4">Loading tasks...</Card>
+  }
+  
   const completedCount = data.tasks.filter(t => t.completed).length
   const totalCount = data.tasks.length
 

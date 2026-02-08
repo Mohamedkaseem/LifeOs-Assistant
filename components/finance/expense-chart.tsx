@@ -9,10 +9,14 @@ interface ExpenseChartProps {
 }
 
 export function ExpenseChart({ data }: ExpenseChartProps) {
+  if (!data || !data.categories) {
+    return <Card className="w-full p-4">Loading expense data...</Card>
+  }
+  
   const chartData = data.categories.map(cat => ({
     name: cat.name,
-    value: cat.amount,
-    color: cat.color,
+    value: cat.amount || 0,
+    color: cat.color || "#8884d8",
   }))
 
   return (

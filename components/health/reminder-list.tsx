@@ -11,6 +11,10 @@ interface ReminderListProps {
 }
 
 export function ReminderList({ data, onDelete }: ReminderListProps) {
+  if (!data || !data.reminders) {
+    return <Card className="w-full p-4">Loading reminders...</Card>
+  }
+  
   return (
     <Card className="w-full">
       <CardHeader>

@@ -3,14 +3,24 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { DollarSign, Bell, CheckSquare, TrendingUp } from "lucide-react"
 
-interface DashboardProps {
+interface DashboardData {
   expenseTotal: number
   reminderCount: number
   taskCount: number
   completedTaskCount: number
 }
 
-export function OverviewDashboard({ expenseTotal, reminderCount, taskCount, completedTaskCount }: DashboardProps) {
+interface DashboardProps {
+  data: DashboardData
+}
+
+export function OverviewDashboard({ data }: DashboardProps) {
+  const { 
+    expenseTotal = 0, 
+    reminderCount = 0, 
+    taskCount = 0, 
+    completedTaskCount = 0 
+  } = data || {}
   const taskCompletionRate = taskCount > 0 ? Math.round((completedTaskCount / taskCount) * 100) : 0
 
   return (

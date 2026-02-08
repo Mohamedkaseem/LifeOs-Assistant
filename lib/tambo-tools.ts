@@ -4,6 +4,82 @@ import { dataStore } from "./data-store"
 
 export const tamboTools: TamboTool[] = [
   {
+    name: "fetchDashboardData",
+    description: "Fetches current dashboard metrics. Call this to get data for rendering a DashboardCard component.",
+    tool: async () => {
+      const { data } = dataStore.getDashboardData()
+      return data
+    },
+    inputSchema: z.object({}),
+    outputSchema: z.object({
+      expenseTotal: z.number(),
+      reminderCount: z.number(),
+      taskCount: z.number(),
+      completedTaskCount: z.number(),
+    }),
+  },
+  {
+    name: "fetchExpenseData",
+    description: "Fetches expense breakdown by category. Call this to get data for rendering an ExpenseList component.",
+    tool: async () => {
+      const { data } = dataStore.getExpenseData()
+      return {
+        month: data.month,
+        total: data.total,
+        categories: data.categories.map(c => ({
+          name: c.name,
+          amount: c.amount,
+          color: c.color,
+        })),
+      }
+    },
+    inputSchema: z.object({}),
+    outputSchema: z.object({
+      month: z.string(),
+      total: z.number(),
+      categories: z.array(z.object({
+        name: z.string(),
+        amount: z.number(),
+        color: z.string(),
+      })),
+    }),
+  },
+  {
+    name: "fetchTaskData",
+    description: "Fetches all tasks. Call this to get data for rendering a TaskCard component.",
+    tool: async () => {
+      const { data } = dataStore.getTaskData()
+      return { tasks: data.tasks }
+    },
+    inputSchema: z.object({}),
+    outputSchema: z.object({
+      tasks: z.array(z.object({
+        id: z.string(),
+        title: z.string(),
+        completed: z.boolean(),
+        priority: z.enum(["low", "medium", "high"]),
+        dueDate: z.string().optional(),
+      })),
+    }),
+  },
+  {
+    name: "fetchReminderData",
+    description: "Fetches all reminders. Call this to get data for rendering a ReminderCard component.",
+    tool: async () => {
+      const { data } = dataStore.getReminderData()
+      return { reminders: data.reminders }
+    },
+    inputSchema: z.object({}),
+    outputSchema: z.object({
+      reminders: z.array(z.object({
+        id: z.string(),
+        title: z.string(),
+        time: z.string(),
+        completed: z.boolean(),
+      })),
+    }),
+  },
+  {
     name: "addExpense",
     description: "Add a new expense to the user's financial records. Use when user wants to add, create, or record an expense.",
     tool: async (params: { amount: number; category: string; description?: string }) => {

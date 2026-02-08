@@ -8,6 +8,18 @@ export async function POST(request: NextRequest) {
     const { method, params } = body
 
     switch (method) {
+      case "initialize":
+        return NextResponse.json({
+          protocolVersion: "2024-11-05",
+          capabilities: {
+            tools: {},
+          },
+          serverInfo: {
+            name: "lifeos-memory",
+            version: "1.0.0",
+          },
+        })
+
       case "tools/list":
         return NextResponse.json({
           tools: [
